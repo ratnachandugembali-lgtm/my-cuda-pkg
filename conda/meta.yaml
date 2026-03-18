@@ -1,0 +1,26 @@
+package:
+  name: my-cuda-pkg
+  version: 0.1.0
+
+source:
+  path: ..
+
+build:
+  number: 0
+  script: pip install . --no-build-isolation
+
+requirements:
+  build:
+    - {{ compiler('cxx') }}
+    - {{ compiler('cuda') }}
+    - cmake >=3.24
+    - ninja
+  host:
+    - python
+    - pybind11
+    - cuda-toolkit
+  run:
+    - python
+
+about:
+  home: https://github.com/yourname/my-cuda-pkg
